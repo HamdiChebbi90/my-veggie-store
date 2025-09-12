@@ -4,6 +4,7 @@ import Modal from "react-modal";
 export default function ProductCard({ product }: { product: any }) {
   const [modalIsOpen, setIsOpen] = useState(false);
   const [qty, setQty] = useState(1);
+  
 
   const buy = async () => {
     await fetch("/api/order", {
@@ -17,13 +18,16 @@ export default function ProductCard({ product }: { product: any }) {
 
   return (
     <div className="border p-4 rounded">
-      <img src={product.image} className="w-full h-32 object-cover" />
+      {/* i want the size of image to 30/30 */}
+      <img src={product.image} className="w-8 h-8 object-cover" />
+
       <h2 className="font-bold">{product.name}</h2>
       <p>${product.price}</p>
+      <p>{product.description}</p>
       <p>Qty: {product.quantity}</p>
-      <button onClick={() => setIsOpen(true)} className="bg-green-500 text-white px-4 py-1 rounded mt-2">Command</button>
+      <button onClick={() => setIsOpen(true)} className="!bg-green-500  text-white px-4 py-1 rounded mt-2">Command</button>
 
-      <Modal isOpen={modalIsOpen} onRequestClose={() => setIsOpen(false)}>
+      <Modal isOpen={modalIsOpen} onRequestClose={() => setIsOpen(false)} contentLabel="Order Modal"  >
         <h2>{product.name}</h2>
         <p>Price: ${product.price}</p>
         <p>Available: {product.quantity}</p>
